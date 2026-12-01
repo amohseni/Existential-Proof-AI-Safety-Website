@@ -68,7 +68,7 @@ Read `STYLE.md` before adding content, and run `python3 tools/check_layout.py` (
   | Abinav Chari | https://www.linkedin.com/in/abinav-chari1 (as on Daniel's site) |
   | Isabelle Qian | https://www.linkedin.com/in/isabelle-athena-qian (as on Daniel's site) |
 
-  Names with no confirmed URL stay unlinked: Jeremy Saal, L. G. Demo, Yang Hu.
+  Names with no confirmed URL stay unlinked: Jeremy Saal, L. G. Demo, Yang Hu, Yeongwoo Hwang.
 - **Add a margin note:** inside a paragraph, add
   `<label for="sn-x" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-x" class="margin-toggle"><span class="sidenote">Note text.</span>`
   with an `id` unique on that page.
