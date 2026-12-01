@@ -387,16 +387,16 @@ html.review .review-bar {
 /* Work with us: one featured resource, set as a framed card so it reads as a thing to open.
    The red left edge and the background follow the citation box and the mobile margin note. */
 .resource {
-  display: block; max-width: var(--measure); margin: 0 0 1.1rem; padding: 1.3rem 1.4rem 1.25rem;
+  display: block; max-width: var(--measure); margin: 0 0 1.1rem; padding: 1rem 1.2rem 1rem;
   background: #111110; border: 1px solid var(--rule); border-left: 2px solid var(--red);
   color: var(--fg); text-decoration: none; transition: border-color 135ms ease-out;
 }
 .resource:hover, .resource:focus-visible { border-color: var(--red); color: var(--fg); }   /* only the title turns red: small red text is too faint */
 .resource > span { display: block; text-wrap: pretty; }
-.resource .resource-title { font-size: 1.75rem; line-height: 1.2; margin-bottom: 0.5rem; transition: color 135ms ease-out; }
+.resource .resource-title { font-size: 1.4rem; line-height: 1.2; margin-bottom: 0.35rem; transition: color 135ms ease-out; }
 .resource:hover .resource-title, .resource:focus-visible .resource-title { color: var(--red-bright); }
-.resource .resource-desc { font-size: 1.1rem; line-height: 1.42; margin-bottom: 0.85rem; }
-.resource .resource-meta { font-family: var(--sans); font-size: 0.74rem; line-height: 1.6; letter-spacing: 0.02em; color: var(--fg-2); margin-bottom: 1.1rem; }
+.resource .resource-desc { font-size: 1.04rem; line-height: 1.4; margin-bottom: 0.6rem; }
+.resource .resource-meta { font-family: var(--sans); font-size: 0.74rem; line-height: 1.6; letter-spacing: 0.02em; color: var(--fg-2); margin-bottom: 0.75rem; }
 .resource .resource-go { font: 500 0.7rem var(--sans); letter-spacing: 0.1em; text-transform: uppercase; }
 .resource .resource-go::after { content: "\2192"; margin-left: 0.5rem; color: var(--red-bright); }
 .body > .resource:last-child { margin-bottom: 0; }
