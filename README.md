@@ -17,7 +17,9 @@ Static site for the AI safety research group of Aydin Mohseni and Daniel Herrman
 
 ## Hosting
 
-The repository is public and served by GitHub Pages from `main`, folder `/ (root)`, at `https://exproof.ai/` (set by the `CNAME` file; the old `amohseni.github.io/Existential-Proof-AI-Safety-Website/` address redirects there). Every push to `main` republishes the site within a minute or two. Aydin Mohseni and Daniel Herrmann both have write access.
+The repository is public and served by GitHub Pages at `https://exproof.ai/` (the old `amohseni.github.io/Existential-Proof-AI-Safety-Website/` address redirects there). The workflow `.github/workflows/deploy.yml` publishes it: it copies the repository as it is, with no build step, and adds A Primer on AI at `/primer/`. Every push to `main` republishes the site within a few minutes. Pages must be set to deploy from GitHub Actions (Settings > Pages > Source).
+
+A Primer on AI (`https://exproof.ai/primer/`) has its own repository, `amohseni/AI-Safety-Fundamentals`; its `docs/` folder is the published site, and its `CLAUDE.md` holds the rules for editing it. The workflow copies the primer in on every push here and every night. To publish a primer change at once, run the workflow by hand: Actions > Build and deploy > Run workflow (or `gh workflow run deploy.yml -R amohseni/Existential-Proof-AI-Safety-Website`). Do not add a `primer/` folder to this repository; the workflow stops if one exists. Aydin Mohseni and Daniel Herrmann both have write access.
 
 ## Editing
 
