@@ -1,0 +1,64 @@
+# Publish exproof.ai with GitHub Pages, and add A Primer on AI at /primer/.
+#
+# The site itself is still plain HTML with no build step: this workflow copies the repository as it
+# is (everything except .git and .github), then copies in the primer, which lives in its own
+# repository (amohseni/AI-Safety-Fundamentals, served from its docs/ folder).
+#
+# Runs on every push to main, nightly (so changes to the primer go live within a day), and by hand
+# from the Actions tab (Build and deploy > Run workflow) to publish a primer change at once.
+#
+# Requires Settings > Pages > Build and deployment > Source = "GitHub Actions".
+
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 6 * * *"   # 06:41 UTC every day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Copy the site
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          tar --exclude=./.git --exclude=./.github -cf - . | tar -xf - -C "$RUNNER_TEMP/site"
+          test -f "$RUNNER_TEMP/site/index.html"
+
+      - name: Add A Primer on AI at /primer/
+        run: |
+          git clone --depth 1 https://github.com/amohseni/AI-Safety-Fundamentals.git "$RUNNER_TEMP/primer"
+          test ! -e "$RUNNER_TEMP/site/primer"
+          cp -r "$RUNNER_TEMP/primer/docs" "$RUNNER_TEMP/site/primer"
+          test -f "$RUNNER_TEMP/site/primer/index.html"
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
